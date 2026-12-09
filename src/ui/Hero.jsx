@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { ImageOff } from "lucide-react";
 import { m } from "framer-motion";
-import MainButton from "./MainButton";
+import ArrowRevealButton from "./ArrowRevealButton";
 import useParallax from "../hooks/useParallax";
 import { DURATION, EASE } from "../utils/motion";
 
@@ -115,9 +115,8 @@ const Hero = () => {
               each piece selected for its quality and quiet character.
             </MotionP>
             <MotionDiv {...heroEntrance(200)}>
-              <MainButton
+              <ArrowRevealButton
                 content="Shop the Collection"
-                variant="primary"
                 onClick={() => navigate("/products")}
               />
             </MotionDiv>
