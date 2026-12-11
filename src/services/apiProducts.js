@@ -94,7 +94,6 @@ function applyFilters(items, { category, minPrice, maxPrice, sort, limit }) {
   return limit ? result.slice(0, limit) : result;
 }
 
-// Helper function to transform a DummyJSON item into our UI's product shape.
 function transformProduct(item) {
   const discountPercentage =
     typeof item.discountPercentage === "number" ? item.discountPercentage : 0;
@@ -176,13 +175,9 @@ export async function isFallbackCatalog() {
   return fromMock;
 }
 
-// Helper function to get products by category
 export async function getProductsByCategory(category, limit = 20) {
   return getProducts({ category, limit });
 }
-
-// Categories supported by this storefront (DummyJSON slugs): see
-// `supportedCategories` in src/features/products/categories.js.
 
 export async function getCategories() {
   // Fetch DummyJSON's full category list, then narrow it to the slugs this

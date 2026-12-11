@@ -1,16 +1,10 @@
-// Vermera's abstract calligraphic "V" mark — two tapered ribbon strokes with
-// curled/flared terminals at the top, converging to a single sharp point at
-// the bottom (the right stroke overlapping in front). Hand-built path data
-// tracing the approved reference (public/images/main-logo.png), not an
-// embedded raster: each ribbon's outline was generated from a centerline +
-// per-point width profile (thin tip -> flares through the curl -> tapers to
-// a point), offset along its local normal. Checked legible down to 16px —
-// the ribbon has real width throughout, so it degrades to a slightly bolder
-// V rather than a smudge; no simplified small-size variant was needed.
-// Color is intentionally not set here — it inherits currentColor from
-// whichever text-* class the caller applies, same pattern as Logo.jsx's
-// wordmark, so this renders correctly both on the light primary
-// header/footer (espresso/charcoal) and the dark floating header (cream).
+// Vermera's abstract calligraphic "V" mark, as hand-built vector path data
+// traced from the approved reference (public/images/main-logo.png) rather
+// than an embedded raster — checked legible down to 16px. Color is
+// intentionally not set here — it inherits currentColor from whichever
+// text-* class the caller applies, same pattern as Logo.jsx's wordmark, so
+// this renders correctly on both the light header/footer and the dark
+// floating header.
 const BrandMark = ({ className = "", style }) => (
   <svg
     viewBox="0 0 1000 800"

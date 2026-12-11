@@ -278,8 +278,6 @@ const ProductPage = () => {
             product's index/scroll position. */}
         <ProductGallery key={sku} images={images} productName={productName} />
 
-        {/* Order: category → name → price (+ stock note) → description →
-            buy controls → details accordions. */}
         <div>
           <p className={`${eyebrowClass} mb-3`}>{categoryLabel}</p>
           <h1 className="font-serif text-espresso font-medium text-3xl sm:text-4xl leading-tight mb-4">

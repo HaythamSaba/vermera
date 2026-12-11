@@ -10,22 +10,18 @@ function getPosition() {
 export const fetchUserAddress = createAsyncThunk(
   "user/fetchAddress",
   async () => {
-    // Get user's GPS coordinates
     const position = await getPosition();
     const positionCoords = {
       latitude: position.coords.latitude,
       longitude: position.coords.longitude,
     };
 
-    // Get address from coordinates
     const addressData = await getAddress(positionCoords);
 
-    // Format address string (for display)
     const streetAddress =
       `${addressData.streetNumber} ${addressData.streetName}`.trim();
     const fullAddress = `${streetAddress}, ${addressData.city}, ${addressData.state} ${addressData.postalCode}, ${addressData.country}`;
 
-    // Return all the data
     return {
       position: positionCoords,
       address: fullAddress,

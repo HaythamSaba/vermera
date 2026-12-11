@@ -103,21 +103,17 @@ const UpdateOrder = ({ order }) => {
   );
 };
 
-// Action to handle the order update
 export async function action({ request, params }) {
   const formData = await request.formData();
   const orderId = formData.get("orderId") || params.orderId;
   const shippingType = formData.get("shippingType"); // "standard" or "express"
 
-  // Get orders from localStorage
   const ordersJSON = localStorage.getItem(STORAGE_KEYS.orders);
   if (!ordersJSON) {
     throw new Error("No orders found");
   }
 
   const orders = JSON.parse(ordersJSON);
-
-  // Find the order to update
   const orderIndex = orders.findIndex((o) => o.id === orderId);
 
   if (orderIndex === -1) {
@@ -131,7 +127,6 @@ export async function action({ request, params }) {
     express: isExpress,
   });
 
-  // Update the order
   const updatedOrder = {
     ...orders[orderIndex],
     fastOrder: isExpress,
@@ -140,14 +135,10 @@ export async function action({ request, params }) {
     total: totals.total,
     updatedAt: new Date().toISOString(),
   };
-
-  // Replace the old order with updated one
   orders[orderIndex] = updatedOrder;
-
-  // Save back to localStorage
   localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
 
-  // Return the updated order to refresh the page
+  // Returned to the fetcher, which revalidates the page with it.
   return updatedOrder;
 }
 

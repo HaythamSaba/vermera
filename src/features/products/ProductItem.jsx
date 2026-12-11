@@ -69,7 +69,7 @@ const ProductItem = ({ product, staggerIndex = 0 }) => {
       variants={cardVariants}
     >
       {/* Outside the <Link> below: interactive controls can't be nested
-          inside a link. Absolutely positioned over its top-left corner. */}
+          inside a link. */}
       <WishlistButton
         isActive={isItemInWishlist}
         onToggle={handleToggleWishlist}
@@ -97,8 +97,8 @@ const ProductItem = ({ product, staggerIndex = 0 }) => {
           </span>
         )}
 
-        {/* Flat image, no frame. While loading, the bg-stone/20 box itself is
-            the placeholder (no spinner); the image fades in over it. */}
+        {/* While loading, the bg-stone/20 box itself is the placeholder
+            (no spinner); the image fades in over it. */}
         <div className="relative overflow-hidden bg-stone/20 aspect-4/5">
 
           {imageError ? (
@@ -138,10 +138,8 @@ const ProductItem = ({ product, staggerIndex = 0 }) => {
           )}
         </div>
 
-        {/* Info — sits straight on the page, no panel or hover inversion;
-            the hover cue is a hairline underline on the name. Fixed
-            min-height so grid rows stay aligned regardless of title length
-            or whether OldPrice is present. */}
+        {/* Fixed min-height so grid rows stay aligned regardless of title
+            length or whether OldPrice is present. */}
         <div
           className={`pt-3 min-h-[72px] flex flex-col justify-between ${
             isOutOfStock ? "opacity-60" : ""

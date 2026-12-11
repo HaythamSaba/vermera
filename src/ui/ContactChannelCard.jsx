@@ -9,10 +9,9 @@ const MotionA = m.a;
 // behavior rather than just being a link. Revealed as one item of About.jsx's
 // contact RevealGroup.
 const ContactChannelCard = ({ icon, label, value, href, ariaLabel }) => {
-  // Matches the same pattern used for the MotionDiv alias in About.jsx —
-  // assigning the prop to a locally-declared, capitalized const before using
-  // it as a JSX tag is what this project's ESLint setup recognizes as
-  // "used"; a destructure-rename (`icon: Icon`) in the parameter list isn't.
+  // A capitalized local, not a destructure-rename (`icon: Icon`) in the
+  // parameter list — only the former satisfies this project's
+  // no-unused-vars check for JSX tag usage.
   const Icon = icon;
 
   return (

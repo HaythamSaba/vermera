@@ -1,7 +1,6 @@
 import { STORAGE_KEYS } from "../../utils/storageKeys";
 import { createSlice } from "@reduxjs/toolkit";
 
-// Helper functions for localStorage
 const loadFromLocalStorage = () => {
   try {
     const data = localStorage.getItem(STORAGE_KEYS.cart);
@@ -53,9 +52,8 @@ const cartSlice = createSlice({
   initialState,
   reducers: {
     addItem: (state, action) => {
-      // payload = new item object; quantity defaults to 1 (toCartItem's
-      // default) but callers like ProductPage's quantity selector can pass
-      // any positive amount to add in one go.
+      // quantity defaults to 1 (toCartItem's default); callers like
+      // ProductPage's quantity selector can pass any positive amount.
       const newItem = action.payload;
       const qtyToAdd =
         Number.isFinite(newItem.quantity) && newItem.quantity > 0
@@ -64,8 +62,8 @@ const cartSlice = createSlice({
       const existingItem = state.cart.find((item) => item.sku === newItem.sku);
 
       if (existingItem) {
-        // Item already exists, increase quantity (never past stock — e.g.
-        // adding 3 more on the PDP when 4 of 5 are already in the cart).
+        // Never past stock — e.g. adding 3 more on the PDP when 4 of 5 are
+        // already in the cart.
         if (Number.isFinite(newItem.stock)) existingItem.stock = newItem.stock;
         existingItem.quantity = Math.min(
           existingItem.quantity + qtyToAdd,
@@ -74,7 +72,6 @@ const cartSlice = createSlice({
         existingItem.totalPrice =
           parseFloat(existingItem.NewPrice) * existingItem.quantity;
       } else {
-        // New item, add to cart
         const quantity = Math.min(qtyToAdd, maxQuantityFor(newItem));
         state.cart.push({
           ...newItem,
@@ -83,18 +80,15 @@ const cartSlice = createSlice({
         });
       }
 
-      // Save to localStorage
       saveToLocalStorage(state.cart);
     },
 
     deleteItem: (state, action) => {
-      // payload = sku
       state.cart = state.cart.filter((item) => item.sku !== action.payload);
       saveToLocalStorage(state.cart);
     },
 
     increaseItemQuantity: (state, action) => {
-      // payload = sku
       const item = state.cart.find((item) => item.sku === action.payload);
       if (item && item.quantity < maxQuantityFor(item)) {
         item.quantity++;
@@ -104,8 +98,8 @@ const cartSlice = createSlice({
     },
 
     decreaseItemQuantity: (state, action) => {
-      // payload = sku. Floors at 1: removing a line is DeleteItem's job,
-      // since that path offers Undo and a silent removal here would not.
+      // Floors at 1: removing a line is DeleteItem's job, since that path
+      // offers Undo and a silent removal here would not.
       const item = state.cart.find((item) => item.sku === action.payload);
       if (item && item.quantity > 1) {
         item.quantity--;
@@ -115,13 +109,11 @@ const cartSlice = createSlice({
     },
 
     updateItemQuantity: (state, action) => {
-      // payload = { sku, quantity }
       const { sku, quantity } = action.payload;
       const item = state.cart.find((item) => item.sku === sku);
 
       if (item) {
         if (quantity <= 0) {
-          // Remove if quantity is 0 or less
           state.cart = state.cart.filter((i) => i.sku !== sku);
         } else {
           item.quantity = Math.min(quantity, maxQuantityFor(item));
@@ -132,7 +124,6 @@ const cartSlice = createSlice({
     },
 
     // Undo for a removal: puts the exact removed line back where it was.
-    // payload = { item, index }
     restoreItem: (state, action) => {
       const { item, index } = action.payload;
       if (state.cart.some((line) => line.sku === item.sku)) return;
@@ -160,7 +151,6 @@ export const {
 
 export default cartSlice.reducer;
 
-// Selectors
 export const getCart = (state) => state.cart.cart;
 
 export const getTotalCartQuantity = (state) =>

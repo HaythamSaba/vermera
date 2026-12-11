@@ -57,7 +57,6 @@ const wishlistSlice = createSlice({
   initialState,
   reducers: {
     addItem: (state, action) => {
-      // payload = wishlist item (see toWishlistItem)
       const newItem = action.payload;
       const alreadySaved = state.items.some((item) => item.sku === newItem.sku);
       if (!alreadySaved) {
@@ -67,7 +66,6 @@ const wishlistSlice = createSlice({
     },
 
     removeItem: (state, action) => {
-      // payload = sku
       state.items = state.items.filter((item) => item.sku !== action.payload);
       saveToLocalStorage(state.items);
     },
@@ -105,7 +103,6 @@ export const { addItem, removeItem, clearWishlist, restoreItem, restoreItems } =
 
 export default wishlistSlice.reducer;
 
-// Selectors
 export const getWishlist = (state) => state.wishlist.items;
 
 export const getWishlistCount = (state) => state.wishlist.items.length;

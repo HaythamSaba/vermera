@@ -24,7 +24,6 @@ const OrderConfirmation = () => {
       : "We couldn't find this order — check the link and try again.",
   );
 
-  // Safely check if order and items exist
   if (!order || !order.items) {
     return (
       <div className="container-foundation section text-center">
@@ -58,7 +57,6 @@ const OrderConfirmation = () => {
     minute: "2-digit",
   });
 
-  // Estimated delivery date (5-7 days from now, or 1-2 for express)
   const deliveryDays = order.fastOrder ? 2 : 7;
   const estimatedDelivery = new Date();
   estimatedDelivery.setDate(estimatedDelivery.getDate() + deliveryDays);

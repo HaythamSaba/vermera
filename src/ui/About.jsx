@@ -20,10 +20,6 @@ import useMetaDescription from "../hooks/useMetaDescription";
 import { useToast } from "../hooks/useToast";
 import { CARD_REVEAL_VARIANTS, STAGGER_MS } from "../utils/motion";
 
-// Matches the codebase convention elsewhere (AnnouncementBar, Header,
-// Products, ProductItem) — aliasing to a plain identifier
-// before using it as a JSX tag, rather than `<m.div>` directly, is what
-// lets no-unused-vars recognize the import as used.
 const MotionDiv = m.div;
 
 const CONTACT_EMAIL = "haythamsaba@gmail.com";

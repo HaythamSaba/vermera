@@ -12,14 +12,12 @@ const MainButton = ({
   children,
   ...rest
 }) => {
-  // Size styles
   const sizeStyles = {
     small: "px-6 py-2 text-xs",
     medium: "px-8 py-3 text-sm",
     large: "px-12 py-4 text-sm",
   };
 
-  // Variant styles
   const variantStyles = {
     primary:
       "bg-babyblue border border-babyblue text-charcoal hover:bg-transparent hover:text-babyblue-ink hover:border-babyblue-ink",
@@ -38,7 +36,6 @@ const MainButton = ({
       "bg-cream border border-cream text-espresso hover:bg-transparent hover:text-cream",
   };
 
-  // Base styles
   const baseStyle = `
     flex items-center justify-center gap-2 
     uppercase font-medium tracking-wide
@@ -51,7 +48,6 @@ const MainButton = ({
     ${className}
   `;
 
-  // Render icon and content based on position
   const renderContent = () => {
     if (loading) {
       return (

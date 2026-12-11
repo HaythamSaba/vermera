@@ -52,20 +52,13 @@ const Products = ({
 
   const totalCartQuantity = useSelector(getTotalCartQuantity);
 
-  // whileInView's own cascade only reaches the children that exist at the
-  // moment it fires — cards added later via Load More would never receive
-  // it and stay stuck at their `initial` variant. `initial`/`animate` DO
-  // propagate reactively to newly-mounted children through context, so we
-  // drive the reveal off useInView + a plain `animate` prop instead.
-  //
-  // The grid doesn't exist on the very first render (the loading/error/empty
-  // branches below return before it) — framer-motion's useInView sets up its
-  // IntersectionObserver in a useEffect keyed on `[root, ref, margin, once,
-  // amount]`, and a plain useRef's identity never changes, so that effect
-  // only ever runs once, while `ref.current` is still null, and never gets a
-  // second chance once the grid actually mounts. A callback ref backed by
-  // state gives the ref object a new identity once the real node attaches,
-  // so useInView's effect re-runs against it instead of being stuck forever.
+  // whileInView's cascade only reaches children that exist when it fires, so
+  // cards added later via Load More would never animate in — drive the
+  // reveal off useInView + `animate` instead, which does propagate to new
+  // children. useInView's IntersectionObserver effect only runs once per ref
+  // identity, and the grid doesn't exist on first render, so a plain useRef
+  // would stay null forever; a callback ref backed by state gives it a new
+  // identity once the grid actually mounts, letting the effect re-run.
   const [gridNode, setGridNode] = useState(null);
   const gridRef = useMemo(() => ({ current: gridNode }), [gridNode]);
   const isGridInView = useInView(gridRef, { once: true, amount: 0.1 });
@@ -83,7 +76,6 @@ const Products = ({
   const lastFetchedKeyRef = useRef(isControlled ? filterKey : null);
 
   useEffect(() => {
-    // Self-managed mode: fetch once on mount since no external loader supplied the data.
     if (!isControlled) {
       const fetchInitial = async () => {
         setLoading(true);
@@ -95,9 +87,7 @@ const Products = ({
       return;
     }
 
-    // Controlled mode: re-fetch whenever category, sort, or price filters
-    // change, including back to "no filter" (falsy values still mean "show
-    // everything" per getProducts' own contract).
+    // Falsy filter values still mean "show everything" per getProducts' contract.
     if (lastFetchedKeyRef.current === filterKey) return;
     lastFetchedKeyRef.current = filterKey;
     const fetchFiltered = async () => {
@@ -123,12 +113,8 @@ const Products = ({
     navigate("/cart");
   };
 
-  // Only the very first load, with nothing on screen yet, shows skeleton
-  // cards in the grid's own layout. Once products exist, a filter/sort/
-  // category change re-fetches in the background — the stale grid stays
-  // visible (dimmed, aria-busy) below instead of being replaced.
-  // (There's no error state: getProducts falls back to the mock catalog
-  // rather than throwing, and the page says so via FallbackCatalogNotice.)
+  // Skeleton only on the true first load; a later refetch dims the stale
+  // grid instead (getProducts never throws, so there's no error state here).
   if (loading && products.length === 0) {
     return (
       <div className="bg-ivory border-b border-stone">
