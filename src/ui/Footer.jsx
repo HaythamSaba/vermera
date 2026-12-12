@@ -16,7 +16,7 @@ const Footer = () => {
           and caps at 128px on wide screens. */}
       <p
         aria-hidden="true"
-        className="pt-12 font-serif leading-none text-[clamp(3rem,10vw,8rem)] text-taupe/40 text-center tracking-widest select-none whitespace-nowrap"
+        className="pt-12 font-serif leading-none text-[clamp(3rem,10vw,8rem)] text-taupe/80 text-center tracking-widest select-none whitespace-nowrap"
       >
         VERMERA
       </p>
