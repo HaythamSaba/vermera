@@ -15,7 +15,7 @@ const OrderSummary = ({ cart, totalQuantity, totals }) => {
   } = totals;
 
   return (
-    <div className="lg:col-span-1">
+    <div className="lg:col-span-1 mt-11">
       <div className="bg-cream border border-stone p-6 sticky top-24">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xs font-medium uppercase tracking-[0.2em] text-taupe">
