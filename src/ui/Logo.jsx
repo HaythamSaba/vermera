@@ -28,6 +28,7 @@ const Logo = ({
     <Link
       to="/"
       onClick={onClick}
+      aria-label="Vermera, back to home"
       className={`${navLinkClass} inline-flex items-center ${className}`}
     >
       {animate ? (
